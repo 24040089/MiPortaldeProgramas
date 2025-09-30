@@ -1,0 +1,88 @@
+  :root{
+      --panel-width: 420px;
+      --accent-blue: #2ea3e6;
+      --accent-green: #4da89b;
+      --border: #d6d6d6;
+      --input-bg: #f6f6f6;
+      --label-color: #2e3b4e;
+      --title-color: #18324a;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:#eef3f7;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--panel-width);
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:6px;
+      box-shadow:0 4px 12px rgba(20,40,60,0.08);
+      padding:18px;
+    }
+
+    h1{
+      text-align:center;
+      margin:0 0 14px;
+      color:var(--title-color);
+      font-size:22px;
+    }
+
+    form{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:8px;
+    }
+
+    label{
+      display:block;
+      font-weight:600;
+      color:var(--label-color);
+      margin-bottom:4px;
+      font-size:13px;
+    }
+
+    input[type="text"], input[type="number"]{
+      height:32px;
+      padding:6px 10px;
+      border:1px solid var(--border);
+      border-radius:5px;
+      background:var(--input-bg);
+      font-size:13px;
+      box-sizing:border-box;
+    }
+
+    input[readonly]{
+      background:#f0f0f0;
+      color:#555;
+    }
+
+    .btns{
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+      justify-content:space-between;
+    }
+
+    button{
+      flex:1;
+      padding:8px 10px;
+      border-radius:6px;
+      border:0;
+      font-weight:600;
+      cursor:pointer;
+      min-width:100px;
+      color:#fff;
+      font-size:13px;
+    }
+
+    button#calcular{ background:var(--accent-blue); }
+    button#limpiar{ background:var(--accent-green); }

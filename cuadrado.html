@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="styles/styles4.css">
+        <link rel="stylesheet" href="http://127.0.0.1:5500/cuadrado.html">
+</head>
+<body>
+    <form name ="form1" action="">
+       <label for="lado">ingresa numero</label>
+        <input type="number" name="num1" id="num1">
+        <label for="resultado">resultado</label>
+        <input type="number" name="resultado" id="resultado">
+        <input type ="button" value = "calcular cuadrado " onclick="calcularCuadrado()">    
+        <input type="button"onclick="borrar()" value="borrar">
+        </form>
+
+
+</body>
+</html>
+<script>
+    function calcularCuadrado() {
+        var num1 = document.form1.num1.value;
+        var resultado = document.form1.resultado.value;
+        resultado = num1 * num1;
+        document.form1.resultado.value = resultado;
+    }
+
+    function borrar() {
+        document.form1.num1.value = "";
+        document.form1.num2.value = "";
+    }
+</script>
+

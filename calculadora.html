@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora Estilizada</title>
+  <link rel="stylesheet" href="styles/styles3.css">
+  <link rel="stylesheet" href="http://127.0.0.1:5500/calculadora.html">
+</head>
+<body>
+  <div class="calculator">
+    <h2>Calculadora</h2>
+
+    <label for="num1">Número 1:</label>
+    <input type="number" id="num1" />
+
+    <label for="num2">Número 2:</label>
+    <input type="number" id="num2" />
+
+    <div class="buttons">
+      <input type="button" value="Sumar" onclick="calcular('+')" />
+      <input type="button" value="Restar" onclick="calcular('-')" />
+      <input type="button" value="Multiplicar" onclick="calcular('*')" />
+      <input type="button" value="Dividir" onclick="calcular('/')" />
+    </div>
+
+    <div class="result">
+      <label for="resultado">Resultado:</label>
+      <input type="text" id="resultado" readonly />
+    </div>
+
+    <input type="button" class="btn-clear" value="Borrar" onclick="limpiar()" />
+  </div>
+
+  <script>
+    function calcular(operador) {
+      const n1 = parseFloat(document.getElementById('num1').value);
+      const n2 = parseFloat(document.getElementById('num2').value);
+      let res;
+
+      if (isNaN(n1) || isNaN(n2)) {
+        alert('Por favor ingresa ambos números.');
+        return;
+      }
+
+      switch (operador) {
+        case '+':
+          res = n1 + n2;
+          break;
+        case '-':
+          res = n1 - n2;
+          break;
+        case '*':
+          res = n1 * n2;
+          break;
+        case '/':
+          if (n2 === 0) {
+            alert('No se puede dividir entre cero');
+            return;
+          }
+          res = n1 / n2;
+          break;
+        default:
+          res = 0;
+      }
+
+      document.getElementById('resultado').value = res;
+    }
+
+    function limpiar() {
+      document.getElementById('num1').value = '';
+      document.getElementById('num2').value = '';
+      document.getElementById('resultado').value = '';
+    }
+  </script>
+</body>
+</html>
+
+    
